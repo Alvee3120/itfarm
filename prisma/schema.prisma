@@ -1,0 +1,48 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model Service {
+  id              Int      @id @default(autoincrement())
+  title           String   @db.VarChar(200)
+  description     String   @db.Text
+  icon_identifier String   @db.VarChar(50) // e.g., 'CodeBracket'
+  is_active       Boolean  @default(true)
+  created_at      DateTime @default(now())
+}
+
+model Product {
+  id                 Int      @id @default(autoincrement())
+  name               String   @db.VarChar(200)
+  short_description  String   @db.VarChar(300)
+  full_description   String   @db.Text
+  price              Decimal? @db.Decimal(10, 2) // nullable
+  demo_link          String?  @db.VarChar(255)
+  image              String?  @db.VarChar(255) // store path or URL
+  is_active          Boolean  @default(true)
+}
+
+model Portfolio {
+  id              Int      @id @default(autoincrement())
+  project_title   String   @db.VarChar(200)
+  client_name     String?  @db.VarChar(200)
+  description     String   @db.Text
+  image           String   @db.VarChar(255) // required
+  live_link       String?  @db.VarChar(255)
+  completion_date DateTime? @db.Date
+}
+
+model Blog {
+  id           Int      @id @default(autoincrement())
+  title        String   @db.VarChar(255)
+  slug         String   @unique @db.VarChar(255) // URL-friendly
+  content      String   @db.Text
+  image        String?  @db.VarChar(255)
+  author       String   @default("Admin") @db.VarChar(100)
+  is_published Boolean  @default(false)
+  created_at   DateTime @default(now())
+}
